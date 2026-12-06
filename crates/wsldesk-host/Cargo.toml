@@ -1,0 +1,47 @@
+[package]
+name = "wsldesk-host"
+description = "Lightweight Windows 11 resident host that runs a full WSL Linux desktop on a dedicated virtual desktop"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+readme.workspace = true
+publish.workspace = true
+default-run = "wsldesk"
+
+[[bin]]
+name = "wsldesk"
+path = "src/main.rs"
+
+[[bin]]
+name = "wsldesk-diag"
+path = "src/bin/wsldesk_diag.rs"
+
+[dependencies]
+clap.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+tracing-appender.workspace = true
+tracing-subscriber.workspace = true
+uuid.workspace = true
+wsldesk-core.workspace = true
+wsldesk-vdesk.workspace = true
+wsldesk-win32.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+windows = { workspace = true, features = [
+  "Win32_Foundation",
+  "Win32_Security",
+  "Win32_Storage_FileSystem",
+  "Win32_System_Console",
+  "Win32_System_DataExchange",
+  "Win32_System_Threading",
+  "Win32_UI_WindowsAndMessaging",
+] }
+
+[lints]
+workspace = true

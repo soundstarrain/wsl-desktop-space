@@ -1,0 +1,17 @@
+partial modifier_keys
+xkb_symbols "f24_to_super" {
+    replace key <FK24> { [ Super_L ] };
+    modifier_map Mod4 { Super_L };
+    // Super_L also appears on <LWIN>. Give <FK24> its own modifier entry.
+    modifier_map Mod4 { <FK24> };
+};
+
+partial function_keys
+xkb_symbols "f19" {
+    replace key <FK19> { [ F19 ] };
+};
+
+partial function_keys
+xkb_symbols "f14" {
+    replace key <FK14> { [ F14 ] };
+};

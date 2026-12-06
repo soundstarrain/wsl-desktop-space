@@ -1,0 +1,98 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  windows-rust:
+    name: Windows Rust & Python Checks
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+
+      - name: Cache Cargo artifacts
+        uses: Swatinem/rust-cache@v2
+
+      - name: Check formatting
+        run: cargo fmt --all -- --check
+
+      - name: Run Clippy
+        run: cargo clippy --workspace --all-targets -- -D warnings
+
+      - name: Run Rust test suite
+        run: cargo test --workspace
+
+      - name: Build release binary
+        run: cargo build -p wsldesk-host --bin wsldesk --release
+
+      - name: Verify CLI config round-trip
+        shell: pwsh
+        run: |
+          $tmp = Join-Path ([IO.Path]::GetTempPath()) ("wsldesk-" + [guid]::NewGuid() + ".toml")
+          try {
+            $cfg = (.\target\release\wsldesk.exe --print-default-config | Out-String)
+            if ($LASTEXITCODE -ne 0) { throw "print-default-config failed" }
+            [IO.File]::WriteAllText($tmp, $cfg, [Text.UTF8Encoding]::new($false))
+            .\target\release\wsldesk.exe --check-config $tmp | Out-Host
+            if ($LASTEXITCODE -ne 0) { throw "check-config failed" }
+          } finally {
+            if (Test-Path -LiteralPath $tmp) { Remove-Item -LiteralPath $tmp }
+          }
+
+      - name: Run Python tests (Windows)
+        run: python -m unittest discover -s linux/tests -v
+
+  linux-agent:
+    name: Linux Agent, Shell & Hygiene Checks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Check shell syntax
+        run: |
+          while IFS= read -r -d '' script; do
+            bash -n "$script"
+          done < <(find linux scripts -type f -name '*.sh' -print0)
+
+      - name: Verify setup script dry-run
+        run: bash linux/setup/setup_plasma_ubuntu.sh --dry-run
+
+      - name: Run full Linux Python test suite
+        run: python3 -m unittest discover -s linux/tests -v
+
+      - name: Check UTF-8 LF hygiene
+        run: |
+          python3 -B -c "
+          from pathlib import Path
+          files = [
+              p for root in ('linux', 'scripts', 'docs', '.github')
+              for p in Path(root).rglob('*')
+              if p.is_file() and (p.suffix in ('.py', '.sh', '.md', '.yml', '.yaml') or 'xkb' in p.parts)
+          ] + [
+              Path('README.md'),
+              Path('README.zh-CN.md'),
+              Path('CHANGELOG.md'),
+              Path('CONTRIBUTING.md'),
+              Path('SECURITY.md'),
+              Path('LICENSE'),
+              Path('crates/wsldesk-core/tests/fixtures/protocol.ndjson'),
+          ]
+          bad = []
+          for p in files:
+              data = p.read_bytes()
+              if b'\r' in data or data.startswith(b'\xef\xbb\xbf') or not data.endswith(b'\n'):
+                  bad.append(str(p))
+              p.read_text(encoding='utf-8')
+          assert not bad, f'Line ending/BOM issues: {bad}'
+          print(f'Verified {len(files)} UTF-8 LF files')
+          "

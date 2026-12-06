@@ -1,0 +1,6 @@
+! include %S/evdev
+
+! option = symbols
+  wsldesk:f24_to_super = +wsldesk(f24_to_super)
+  wsldesk:f19 = +wsldesk(f19)
+  wsldesk:f14 = +wsldesk(f14)

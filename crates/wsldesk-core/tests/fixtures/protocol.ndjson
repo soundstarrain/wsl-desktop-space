@@ -1,0 +1,40 @@
+{"jsonrpc":"2.0","id":"hello-1","method":"hello","params":{"protocol_version":1,"session_id":"session-42"}}
+{"jsonrpc":"2.0","id":"hello-1","result":{"protocol_version":1,"session_id":"session-42","agent_version":"0.1.0","uid":1000,"username":"wsldesk","systemd_running":true}}
+{"jsonrpc":"2.0","id":"preflight-1","method":"preflight","params":{"profile":"plasma_wayland","clipboard":{"bidirectional_sync":true,"fallback_bridge":"auto"},"ime":{"linux_ime":"fcitx5"},"input":{"alt_tab":"f19","super_key":"f24"}}}
+{"jsonrpc":"2.0","id":"preflight-1","result":{"profile":"plasma_wayland","ready":true,"checks":[{"id":"non_root_user","status":"ok","message":"Running as a non-root user"},{"id":"pulse_server","status":"missing_optional","message":"WSLg audio socket is unavailable"}]}}
+{"jsonrpc":"2.0","id":"start-1","method":"start_session","params":{"profile":"plasma_wayland","window_token":"wsldesk-0123456789ab","display":{"physical_width":2560,"physical_height":1600,"scale_factor":1.5},"clipboard":{"bidirectional_sync":true,"fallback_bridge":"auto"},"ime":{"linux_ime":"fcitx5"},"input":{"alt_tab":"f19","super_key":"f24"},"display_revision":4294967296}}
+{"jsonrpc":"2.0","id":"start-1","result":{"status":"starting","window_token":"wsldesk-0123456789ab","wayland_display":"wayland-wsldesk-0"}}
+{"jsonrpc":"2.0","method":"phase_progress","params":{"window_token":"wsldesk-0123456789ab","phase":"starting_plasma","message":"正在启动 Plasma"}}
+{"jsonrpc":"2.0","method":"compositor_spawned","params":{"window_token":"wsldesk-0123456789ab","wayland_display":"wayland-wsldesk-0","x11_display":":1"}}
+{"jsonrpc":"2.0","method":"clipboard_status","params":{"window_token":"wsldesk-0123456789ab","status":"ready"}}
+{"jsonrpc":"2.0","method":"session_ready","params":{"window_token":"wsldesk-0123456789ab","display_revision":4294967296,"input":{"alt_tab":"f19","super_key":"f24"}}}
+{"jsonrpc":"2.0","id":"display-1","method":"update_display","params":{"window_token":"wsldesk-0123456789ab","revision":4294967297,"display":{"physical_width":1920,"physical_height":1200,"scale_factor":1.25}}}
+{"jsonrpc":"2.0","id":"display-1","result":{"window_token":"wsldesk-0123456789ab","revision":4294967297,"display":{"physical_width":1920,"physical_height":1200,"scale_factor":1.25},"applied":true,"requires_restart":false}}
+{"jsonrpc":"2.0","id":7,"method":"ping"}
+{"jsonrpc":"2.0","id":7,"result":{"alive":true}}
+{"jsonrpc":"2.0","method":"compositor_exited","params":{"window_token":"wsldesk-0123456789ab","exit_code":null,"reason":"kwin","log_tail":["KWin process exited"]}}
+{"jsonrpc":"2.0","id":"start-2","method":"start_session","params":{"profile":"plasma_wayland","window_token":"wsldesk-fedcba987654","display":{"physical_width":2560,"physical_height":1600,"scale_factor":1.5},"clipboard":{"bidirectional_sync":true,"fallback_bridge":"always"},"ime":{"linux_ime":"fcitx5"},"input":{"alt_tab":"kglobalaccel","super_key":"launcher_dbus"},"display_revision":0}}
+{"jsonrpc":"2.0","id":"start-2","result":{"status":"starting","window_token":"wsldesk-fedcba987654","wayland_display":"wayland-wsldesk-0"}}
+{"jsonrpc":"2.0","method":"compositor_spawned","params":{"window_token":"wsldesk-fedcba987654","wayland_display":"wayland-wsldesk-0","x11_display":null}}
+{"jsonrpc":"2.0","method":"clipboard_status","params":{"window_token":"wsldesk-fedcba987654","status":"degraded","reason":"Outer clipboard endpoint unavailable"}}
+{"jsonrpc":"2.0","method":"session_ready","params":{"window_token":"wsldesk-fedcba987654","display_revision":0,"input":{"alt_tab":"kglobalaccel","super_key":"launcher_dbus"}}}
+{"jsonrpc":"2.0","id":"shortcut-next","method":"activate_shortcut","params":{"window_token":"wsldesk-fedcba987654","action":"task_switch_next"}}
+{"jsonrpc":"2.0","id":"shortcut-next","result":{"handled":true}}
+{"jsonrpc":"2.0","id":"shortcut-previous","method":"activate_shortcut","params":{"window_token":"wsldesk-fedcba987654","action":"task_switch_previous"}}
+{"jsonrpc":"2.0","id":"shortcut-previous","result":{"handled":true}}
+{"jsonrpc":"2.0","id":"shortcut-launcher","method":"activate_shortcut","params":{"window_token":"wsldesk-fedcba987654","action":"launcher_activate"}}
+{"jsonrpc":"2.0","id":"shortcut-launcher","result":{"handled":true}}
+{"jsonrpc":"2.0","method":"compositor_exited","params":{"window_token":"wsldesk-fedcba987654","exit_code":0,"reason":"logout","log_tail":["Plasma session logged out"]}}
+{"jsonrpc":"2.0","id":"shutdown-1","method":"shutdown","params":{}}
+{"jsonrpc":"2.0","id":"shutdown-1","result":{"stopped":true}}
+{"jsonrpc":"2.0","id":null,"error":{"code":-32700,"message":"Parse error"}}
+{"jsonrpc":"2.0","id":null,"error":{"code":-32600,"message":"Invalid Request"}}
+{"jsonrpc":"2.0","id":"unknown-method","error":{"code":-32601,"message":"Method not found"}}
+{"jsonrpc":"2.0","id":"bad-display","error":{"code":-32602,"message":"physical dimensions must be positive"}}
+{"jsonrpc":"2.0","id":"internal-error","error":{"code":-32603,"message":"Internal error"}}
+{"jsonrpc":"2.0","id":"old-hello","error":{"code":-32000,"message":"Protocol version mismatch","data":{"supported":1}}}
+{"jsonrpc":"2.0","id":"start-blocked","error":{"code":-32001,"message":"Required preflight checks are missing","data":{"profile":"plasma_wayland","ready":false,"checks":[{"id":"non_root_user","status":"missing_required","message":"The desktop session requires a non-root user","remedy":"Set wsl.user to a non-root account"}]}}}
+{"jsonrpc":"2.0","id":"start-sway","error":{"code":-32002,"message":"Desktop profile is not yet available in this release","data":{"profile":"sway_wayland","ready":false,"checks":[{"id":"profile","status":"unavailable","message":"Desktop profile is not yet available in this release"}]}}}
+{"jsonrpc":"2.0","id":"start-conflict","error":{"code":-32003,"message":"A session is already active"}}
+{"jsonrpc":"2.0","id":"stale-display","error":{"code":-32004,"message":"Window token does not match the active session"}}
+{"jsonrpc":"2.0","id":"shortcut-unavailable","error":{"code":-32005,"message":"Shortcut action is unavailable"}}
